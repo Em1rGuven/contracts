@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+option go_package = "CHANGE_HERE";
+
+enum Color {
+    COLOR_UNSPECIFIED = 0;
+    COLOR_WHITE = 1;
+    COLOR_BLACK = 2;
+    COLOR_RED = 3;
+    COLOR_GREEN = 4;
+    COLOR_BLUE = 5;
+    COLOR_YELLOW = 6;
+}
+
+message RoomLoginRequest {
+    string room = 1;
+}
+
+message CanvasUpdateRequest {
+    uint32 x = 1;
+    uint32 y = 2;
+    Color color = 3;
+}
+
+message CanvasRequest {
+    oneof payload {
+        RoomLoginRequest login = 1;
+        CanvasUpdateRequest update = 2;
+    }
+}
+
+service CanvasService {
+    rpc CanvasStream(stream CanvasRequest) returns (stream CanvasResponse);
+}
+
+message ErrorResponse {
+    uint32 code = 1;
+    string message = 2;
+}
+
+message CanvasSnapshotResponse {
+    uint32 width = 1;
+    uint32 height = 2;
+    repeated bytes canvas = 3;
+}
+
+message CanvasUpdateResponse {
+    uint32 x = 1;
+    uint32 y = 2;
+    Color color = 3;
+}
+
+message CanvasResponse {
+    oneof payload {
+        CanvasSnapshotResponse snapshot = 1;
+        CanvasUpdateResponse update = 2;
+        ErrorResponse error = 3;
+    }
+}
