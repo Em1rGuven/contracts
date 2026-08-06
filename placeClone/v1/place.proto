@@ -41,7 +41,7 @@ message ErrorResponse {
 message CanvasSnapshotResponse {
     uint32 width = 1;
     uint32 height = 2;
-    repeated bytes canvas = 3;
+    bytes canvas = 3;
 }
 
 message CanvasUpdateResponse {
